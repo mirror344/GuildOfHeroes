@@ -13,7 +13,7 @@ public class QuestBoard {
         _quests.Add(quest);
         return true;
     }
-
+ 
     public Quest? FindQuest(int questId) {
         foreach (Quest quest in _quests) {
             if (quest.Id == questId) {

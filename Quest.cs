@@ -37,6 +37,9 @@ public class Quest {
         if (AssignedHero != null) {
             return false;
         }
+        if (!hero.IsAlive()) {
+            return false;
+        }
         if (hero.Health < MinHealth) {
             return false;
         }
@@ -67,5 +70,9 @@ public class Quest {
         hero.GainExperience(Reward);
         IsCompleted = true;
         return true;
+    }
+
+    public string GetInfo() {
+        return $"№{Id} «{Title}»: исполнитель {(AssignedHero != null ?  AssignedHero.Name : "Нет")}, выполнено: {(IsCompleted ? "да" : "нет")}";
     }
 }

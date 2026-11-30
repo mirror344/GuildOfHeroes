@@ -33,3 +33,4 @@ Console.WriteLine($"Завершение: {board.TryComplete(101)}");
 Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
 Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
 Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine(floatQuest.GetInfo());
