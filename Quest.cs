@@ -66,7 +66,7 @@ public class Quest {
         }
 
         hero.GainExperience(Reward);
-        Status = QuestStatus.Complated;
+        Status = QuestStatus.Completed;
         return true;
     }
 
@@ -84,7 +84,7 @@ public class Quest {
                 return "открыто";
             case QuestStatus.Assigned:
                 return "назначено";
-            case QuestStatus.Complated:
+            case QuestStatus.Completed:
                 return "выполнено";
             case QuestStatus.Cancelled:
                 return "отменено";

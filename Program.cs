@@ -42,3 +42,8 @@ foreach (Quest quest in quests) {
 Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
 
+Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}");
+Console.WriteLine($"Назначено: {board.CountByStatus(QuestStatus.Assigned)}");
+Console.WriteLine($"Выполнено: {board.CountByStatus(QuestStatus.Completed)}");
+Console.WriteLine($"Отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+

@@ -1,6 +1,6 @@
 public enum QuestStatus {
     Open,
     Assigned,
-    Complated,
+    Completed,
     Cancelled
 }
