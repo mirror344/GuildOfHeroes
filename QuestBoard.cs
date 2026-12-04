@@ -73,6 +73,7 @@ public class QuestBoard {
             }
         }
         return false;
+        // return (FindActiveQuest(hero.Name) != null) ? true : false;
     }
 
     public bool TryRemoveMember(string heroName) {
@@ -106,7 +107,27 @@ public class QuestBoard {
             return null;
         }
 
-        
+        foreach (Quest quest in _quests) {
+            if (quest.AssignedHero == hero && quest.Status == QuestStatus.Assigned) {
+                return quest;
+            }
+        }
 
+        return null;
+
+    }
+
+    public List<Quest> GetQuestsOf(string heroName) {
+        Hero? hero = _guild.FindHeroByName(heroName);
+        if (hero == null) {
+            return new List<Quest>();
+        }
+        List<Quest> quests = new List<Quest>();
+        foreach (Quest quest in _quests) {
+            if (quest.AssignedHero == hero) {
+                quests.Add(quest);
+            }
+        }
+        return quests;
     }
  }

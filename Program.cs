@@ -42,8 +42,32 @@ foreach (Quest quest in quests) {
 Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
 
-Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}");
-Console.WriteLine($"Назначено: {board.CountByStatus(QuestStatus.Assigned)}");
-Console.WriteLine($"Выполнено: {board.CountByStatus(QuestStatus.Completed)}");
-Console.WriteLine($"Отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}, " +
+                $"Назначено: {board.CountByStatus(QuestStatus.Assigned)}, " +
+                $"Выполнено: {board.CountByStatus(QuestStatus.Completed)}, " +
+                $"Отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+
+
+
+
+Quest? questYaroslav = board.FindActiveQuest("Ярослав");
+Quest? questSergey = board.FindActiveQuest("Сергей");
+if (questYaroslav != null) {
+    Console.WriteLine($"Ярослав сейчас: №{questYaroslav.Id} «{questYaroslav.Title}»");
+} 
+else {
+    Console.WriteLine("Ярослав сейчас: свободен");
+}
+
+if (questSergey != null) {
+    Console.WriteLine($"Сергей сейчас: №{questSergey.Id} «{questSergey.Title}»");
+} 
+else {
+    Console.WriteLine("Сергей сейчас: свободен");
+}
+
+Console.WriteLine("Сергей был назначен на:");
+foreach (Quest quest in board.GetQuestsOf("Сергей")) {
+    Console.WriteLine($"№{quest.Id} «{quest.Title}»");
+}
 
